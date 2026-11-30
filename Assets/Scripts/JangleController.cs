@@ -19,6 +19,13 @@ public class JangleController : MonoBehaviour
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpSpeed = 12f;
     [SerializeField] private float glideSpeed = -1.5f; // ----Gentle downward speed cap for glide---- CF
+    [SerializeField] private GameObject interactPromptUI; //----setting up  interacxt popup----CF
+
+    private AddAudio addAudio;
+
+    private PlayerControls inputActions;
+    private Vector2 moveInput;
+    private Rigidbody2D rb2d;
 
     public Animator JangleAniControllerFireAnis;
     public GameObject Fire;
@@ -26,22 +33,28 @@ public class JangleController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject jangleFlame; // ----set firebreath object----CF
+    [SerializeField] private GameObject jangleBake; // ----set fireBake object----CF
 
-    private PlayerControls inputActions;
-    private Vector2 moveInput;
-    private Rigidbody2D rb2d;
 
-    private bool isGliding = false;
-    private bool flameOn = false;
-    public bool isBakingPie = false;
-    private bool isFacingRight = false; // Set to true if Jangle's default sprite faces right
-    private bool isGrounded = false;
+
+    public bool isGliding = false;
+    public bool flameOn = false;
+    public bool isBaking = false;
+    public bool isFacingRight = false; // Set to true if Jangle's default sprite faces right
+    public bool isGrounded = false;
 
     private void Awake()
     {
+        BootStrappin bootStrappin = FindFirstObjectByType<BootStrappin>();
+        if (bootStrappin != null)
+        {
+            bootStrappin.FindManagers();
+        }
+
         inputActions = new PlayerControls();
         rb2d = GetComponent<Rigidbody2D>();
-
+        addAudio = FindFirstObjectByType<AddAudio>();
+        if (interactPromptUI != null) interactPromptUI.SetActive(false);
         if (rb2d.gravityScale == 0) // ----makes sure rigid body handles gravity---- CF
         {
             rb2d.gravityScale = 1.5f; // ----tweaking gravity value for feel of game play---- CF
@@ -69,6 +82,8 @@ public class JangleController : MonoBehaviour
 
         inputActions.Player.FireBreath.performed += OnFireBreathInput; // ----Ctrl either left or right Fire Breath changed from shift to avoid sticky keys if player spams breath---- CF
         inputActions.Player.FireBreath.canceled += OnFireBreathStopped;
+
+        inputActions.Player.Interact.performed += OnInteract;
     }
 
     private void OnDisable()
@@ -82,11 +97,31 @@ public class JangleController : MonoBehaviour
         inputActions.Player.FireBreath.performed -= OnFireBreathInput;
         inputActions.Player.FireBreath.canceled -= OnFireBreathStopped;
 
+        inputActions.Player.Interact.performed -= OnInteract;
+
         inputActions.Player.Disable();
     }
 
+    //  direct E-key fallback in case PlayerControls.Player.Interact isn't bound to Keyboard E
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && currentInteractable != null)
+        {
+            TriggerCurrentInteractable();
+        }
+    }
+
+
+
     private void FixedUpdate()
     {
+        if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking || isBaking)
+        {
+            moveInput = Vector2.zero;
+            rb2d.linearVelocity = new Vector2(0f, rb2d.linearVelocity.y);
+            return;
+        }
+
         MovePlayer();
         HandleGlide();
         UpdateBlendTree();
@@ -94,7 +129,19 @@ public class JangleController : MonoBehaviour
 
     private void OnMoveInput(InputAction.CallbackContext context)
     {
+
+        if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
+
         moveInput = context.ReadValue<Vector2>();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null) addAudio.OnWalkSound();
+        
+        
         bool isMoving = Mathf.Abs(moveInput.x) > 0.01f;
 
         if (isGrounded)
@@ -115,6 +162,9 @@ public class JangleController : MonoBehaviour
     {
         moveInput = Vector2.zero;
 
+        if (addAudio != null) addAudio.StopWalk();
+
+
         JangleAniControllerFireAnis.SetBool("iswalking", false);
         JangleAniControllerFireAnis.SetBool("IsIdle", isGrounded);
         JangleAniControllerFireAnis.SetBool("IsGrounded", isGrounded);
@@ -124,10 +174,16 @@ public class JangleController : MonoBehaviour
     private void OnJumpGlideInput(InputAction.CallbackContext context)
     {
         // ---- Each press triggers an upward wing flap (including mid-air) ---- CF
+        if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking) return; //blocks jumping while reading dialogue
+
+
         isGrounded = false;
         isGliding = true; // ---- marks gliding state true as long as spacebar is held down ---- CF
 
         rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, jumpSpeed); // ---- applies upward force for jump when spacebar is pressed ---- CF
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null) addAudio.OnWingFlap();
+
 
         JangleAniControllerFireAnis.SetBool("iswalking", false);
         JangleAniControllerFireAnis.SetBool("isjumpFlapping", true);
@@ -142,6 +198,7 @@ public class JangleController : MonoBehaviour
     {
         isGliding = false; // ---- reverts to standard gravity force when space bar released ---- CF
         isGrounded = true;
+        if (addAudio != null) addAudio.StopWingFlap();
 
         bool isMoving = Mathf.Abs(moveInput.x) > 0.01f;
 
@@ -158,6 +215,10 @@ public class JangleController : MonoBehaviour
         flameOn = true;
         JangleAniControllerFireAnis.SetBool("IsFlame", true);
         ToggleFireBreath();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null) addAudio.OnFireBreath();
+
+
     }
 
     private void OnFireBreathStopped(InputAction.CallbackContext context)
@@ -165,6 +226,8 @@ public class JangleController : MonoBehaviour
         flameOn = false;
         JangleAniControllerFireAnis.SetBool("IsFlame", false);
         ToggleFireBreath();
+        if (addAudio != null) addAudio.StopFireBreath();
+
     }
 
     private void MovePlayer()
@@ -219,12 +282,26 @@ public class JangleController : MonoBehaviour
         currentScale.x *= -1; // ---- flips sprite packet parent through neg x to turn it over / flip direction ---- CF
         transform.localScale = currentScale; // ---- sets new scale transform as current value ---- CF
     }
+    public void SetFireBreath(bool active)
+    {
+        flameOn = active;
+
+        if (isBaking ==true)
+        { 
+            BakingFwoosh();
+        }
+        else
+        {
+            littleFwoosh();
+        }
+    }
+
 
     public void BakingFwoosh()
     {
         if (BakeFire != null)
         {
-            BakeFire.SetActive(isBakingPie);
+            BakeFire.SetActive(isBaking);
         }
     }
 
@@ -234,18 +311,91 @@ public class JangleController : MonoBehaviour
         {
             Fire.SetActive(true);
             JangleAniControllerFireAnis.SetBool("IsFlame", true);
+            if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+            if (addAudio != null) addAudio.OnFireBreath();
+
         }
         else if (Fire != null)
         {
             Fire.SetActive(false);
             JangleAniControllerFireAnis.SetBool("IsFlame", false);
+            if (addAudio != null) addAudio.StopFireBreath();
         }
     }
+
+
+    private IInteractable currentInteractable;
+    private float lastInteractTime = -1f;
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        if (context.performed && currentInteractable != null)
+        {
+            TriggerCurrentInteractable();
+        }
+    }
+
+
+    private void TriggerCurrentInteractable()
+    {
+        if (Time.unscaledTime - lastInteractTime < 0.1f) return;
+        lastInteractTime = Time.unscaledTime;
+
+        if (interactPromptUI != null) interactPromptUI.SetActive(false); // hide prompt once dialogue opens
+        currentInteractable.Interact();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Interactable"))
+        {
+
+            currentInteractable = collision.GetComponent<IInteractable>()
+                ?? collision.GetComponentInParent<IInteractable>()
+                ?? collision.GetComponentInChildren<IInteractable>();
+
+            if (currentInteractable != null && interactPromptUI != null)
+            {
+                interactPromptUI.SetActive(true); //  popup when Jangle enters NPC range
+            }
+        }
+        if (collision.gameObject.CompareTag("PassiveInteractable"))
+        {
+            IInteractable passive = collision.GetComponent<IInteractable>()
+                ?? collision.GetComponentInParent<IInteractable>()
+                ?? collision.GetComponentInChildren<IInteractable>();
+            passive?.Interact();
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Interactable"))
+        {
+            IInteractable exiting = collision.GetComponent<IInteractable>()
+                ?? collision.GetComponentInParent<IInteractable>()
+                ?? collision.GetComponentInChildren<IInteractable>();
+
+            if (currentInteractable == exiting)
+            {
+                currentInteractable = null;
+                if (interactPromptUI != null)
+                {
+                    interactPromptUI.SetActive(false); // hides the popup when Jangle walks away
+                }
+            }
+        }
+    }
+
+
+
+
+
+
 }
 
 
 
-
+#region mid code before refineent for blends
 //using UnityEngine;
 //using UnityEngine.InputSystem;
 //using UnityEngine.SceneManagement;
@@ -658,3 +808,4 @@ public class JangleController : MonoBehaviour
 
 
 //}
+#endregion
