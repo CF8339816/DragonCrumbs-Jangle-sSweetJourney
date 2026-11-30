@@ -184,12 +184,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinemachineRaycastDriver
   targetCamera: {fileID: 8685989481953771072}
-  targetLayerName: RecipeButtons
-  ApplePieTag: ApplePie
+  targetLayerName1: RecipeButtons
+  targetLayerName2: EnvironmentButtons
+  interactableTags:
+  - ApplePie
+  - ApplePieRecipe
+  - MillStone
+  - NextLevelDebug
+  - Oven
+  - PrepBoard
+  - Ladder
+  - BeeHive
+  - Basket
+  - Dangle
+  - Sythe
   maxClickDistance: 100
   EnvironmentButtons:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   combinedMask:
     serializedVersion: 2
     m_Bits: 0
