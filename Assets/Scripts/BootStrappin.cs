@@ -54,8 +54,8 @@ public class BootStrappin : MonoBehaviour
     public StageInteractManager stageInteractManager;
     public ObjGOInteractionManager objGOInteractionManager;
     public PieVisabilityManager pieVisabilityManager;
-    public GameObject mainCharacterCameraPrefab;
-    public GameObject cinemachineMoveCamPrefab;
+   // public GameObject mainCharacterCameraPrefab;
+    //public GameObject cinemachineMoveCamPrefab;
 
     public GameObject eventSystemPrefab;
 
@@ -67,8 +67,8 @@ public class BootStrappin : MonoBehaviour
 
     private const int TRAVELMAP_INDEX = 5;
 
-    public Camera ActiveMainCamera { get; private set; }
-    public CinemachineCamera ActiveMoveCam { get; private set; }
+   // public Camera ActiveMainCamera { get; private set; }
+  //  public CinemachineCamera ActiveMoveCam { get; private set; }
     public static BootStrappin Instance { get; private set; } = null;
     void Awake()
     {
@@ -91,7 +91,7 @@ public class BootStrappin : MonoBehaviour
         InitializeGlobalEventSystem();
         Debug.Log("EventSystem Initalized!!!!!");
         Debug.Log("Initalizing camera system");
-        InitializeGlobalCameraSystem();
+      //  InitializeGlobalCameraSystem();
         Debug.Log("Cameras initalized Initalized!!!");
 
         //Debug.Log(" Menu  awakening...");
@@ -157,37 +157,37 @@ public class BootStrappin : MonoBehaviour
             DontDestroyOnLoad(spawnedSystem);
         }
     }
-    public void InitializeGlobalCameraSystem()
-    {
+  //  public void InitializeGlobalCameraSystem()
+    //{
 
-        GameObject existingMainCam = GameObject.Find("MainCharacterCamera");// sets up main character cam
-        if (existingMainCam != null)
-        {
-            ActiveMainCamera = existingMainCam.GetComponent<Camera>();
-            DontDestroyOnLoad(existingMainCam);
-        }
-        else if (mainCharacterCameraPrefab != null)
-        {
-            GameObject spawnedMain = Instantiate(mainCharacterCameraPrefab);
-            spawnedMain.name = "MainCharacterCamera";
-            ActiveMainCamera = spawnedMain.GetComponent<Camera>();
-            DontDestroyOnLoad(spawnedMain);
-        }
+    //    GameObject existingMainCam = GameObject.Find("MainCharacterCamera");// sets up main character cam
+    //    if (existingMainCam != null)
+    //    {
+    //        ActiveMainCamera = existingMainCam.GetComponent<Camera>();
+    //        DontDestroyOnLoad(existingMainCam);
+    //    }
+    //    else if (mainCharacterCameraPrefab != null)
+    //    {
+    //        GameObject spawnedMain = Instantiate(mainCharacterCameraPrefab);
+    //        spawnedMain.name = "MainCharacterCamera";
+    //        ActiveMainCamera = spawnedMain.GetComponent<Camera>();
+    //        DontDestroyOnLoad(spawnedMain);
+    //    }
 
 
-        GameObject existingCineCam = GameObject.Find("CinemachineCameraMainMoveCam");// sets up Cinemachine brain system
-        if (existingCineCam != null)
-        {
-            ActiveMoveCam = existingCineCam.GetComponent<CinemachineCamera>();
-            DontDestroyOnLoad(existingCineCam);
-        }
-        else if (cinemachineMoveCamPrefab != null)
-        {
-            GameObject spawnedCine = Instantiate(cinemachineMoveCamPrefab);
-            spawnedCine.name = "CinemachineCameraMainMoveCam";
-            ActiveMoveCam = spawnedCine.GetComponent<CinemachineCamera>();
-            DontDestroyOnLoad(spawnedCine);
-        }
+    //    GameObject existingCineCam = GameObject.Find("CinemachineCameraMainMoveCam");// sets up Cinemachine brain system
+    //    if (existingCineCam != null)
+    //    {
+    //        ActiveMoveCam = existingCineCam.GetComponent<CinemachineCamera>();
+    //        DontDestroyOnLoad(existingCineCam);
+    //    }
+    //    else if (cinemachineMoveCamPrefab != null)
+    //    {
+    //        GameObject spawnedCine = Instantiate(cinemachineMoveCamPrefab);
+    //        spawnedCine.name = "CinemachineCameraMainMoveCam";
+    //        ActiveMoveCam = spawnedCine.GetComponent<CinemachineCamera>();
+    //        DontDestroyOnLoad(spawnedCine);
+    //    }
 
         //Camera existingCamera = Object.FindFirstObjectByType<Camera>();
         //if (existingCamera != null)
@@ -200,7 +200,7 @@ public class BootStrappin : MonoBehaviour
         //    spawnedCamera.name = "Global_CameraSystem";
         //    DontDestroyOnLoad(spawnedCamera);
         //}
-    }
+   //}
 
     public void TestBS()
     {

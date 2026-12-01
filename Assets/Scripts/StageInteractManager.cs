@@ -467,13 +467,15 @@ public class StageInteractManager : MonoBehaviour, IInteractable
 
         if (playerScript != null)
         {
+            playerScript.isBaking = false; // turns on movement
             playerScript.flameOn = false;
             playerScript.SetFireBreath(false);
-            playerScript.isBaking = false; // turns on movement
+           
         }
 
         if (addAudio != null)
         {
+           
             addAudio.StopFireBreath();
             addAudio.OnSuccess();
         }
@@ -483,7 +485,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             pieVisabilityManager.ProxyOvenRawPie.SetActive(false);
             pieVisabilityManager.ProxyBakedPie.SetActive(true);
         }
-        addAudio.OnSuccess();
+        //addAudio.OnSuccess();
     }
     public void setPieVisibility()
     {

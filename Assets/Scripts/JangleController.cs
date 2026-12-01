@@ -6,7 +6,7 @@ using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 #region coder & project
 /// <summary>
-<<<<<<< HEAD
+
 /// NSCC GAME2065/4087/Game Development III(B)/Cameron,Jordan
 /// Jam 3 :DragonCrumbs: Jangle's Sweet Journey
 /// team: Chris French, Percy Hebb, Kevin Card, Myranda Roy
@@ -326,13 +326,14 @@ public class JangleController : MonoBehaviour
         transform.localScale = currentScale; // ---- sets new scale transform as current value ---- CF
     }
 
-    public void SetFireBreath(bool active)
+        public void SetFireBreath(bool active)
     {
         flameOn = active;
+        JangleAniControllerFireAnis.SetBool("IsFlame", active);
 
-        if (isBaking ==true)
-        { 
-            BakingFwoosh();
+        if (isBaking)
+        {
+            BakingFwoosh(active);
         }
         else
         {
@@ -340,14 +341,36 @@ public class JangleController : MonoBehaviour
         }
     }
 
-
-    public void BakingFwoosh()
+    public void BakingFwoosh(bool active)
     {
         if (BakeFire != null)
         {
-            BakeFire.SetActive(isBaking);
+            BakeFire.SetActive(active);
         }
     }
+
+    //public void SetFireBreath(bool active)
+    //{
+    //    flameOn = active;
+
+    //    if (isBaking ==true)
+    //    { 
+    //        BakingFwoosh();
+    //    }
+    //    else
+    //    {
+    //        littleFwoosh();
+    //    }
+    //}
+
+
+    //public void BakingFwoosh()
+    //{
+    //    if (BakeFire != null)
+    //    {
+    //        BakeFire.SetActive(isBaking);
+    //    }
+    //}
 
     public void littleFwoosh()
     {

@@ -68,6 +68,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
   objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 0}
+  menuManager: {fileID: 0}
   Jangle: {fileID: 1038465398506774200, guid: 2fdf9bbf0274dda4b8de7faff03c2fc6, type: 3}
   Instructions: {fileID: 0}
   StartSplash: {fileID: 8419769341032362555, guid: 28f30adc5f6fce047a77fe7dd5649334, type: 3}
@@ -77,7 +79,8 @@ MonoBehaviour:
   QUEST1C: 0
   BAKERYX: 0
   TRAVELMAP: 0
-  hasActiveQuest: 0
+  hasActiveQuest: 1
+  hasSeenDangleBegin: 0
   ReturnIndex: 4
   nextIndex: 0
 --- !u!82 &1005713278779503219
@@ -93,7 +96,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0

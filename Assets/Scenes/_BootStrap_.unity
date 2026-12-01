@@ -127,10 +127,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 212546844034520926, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: musicSource
+      value: 
+      objectReference: {fileID: 1005713278779503219, guid: f9389a794ba45584d824083d1488aa29, type: 3}
     - target: {fileID: 1368475984470804188, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
       propertyPath: textBox
       value: 
       objectReference: {fileID: 1476466641266159856, guid: 8110ac57b0389ec4684cc025062795af, type: 3}
+    - target: {fileID: 1892312554517749875, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: Jangle
+      value: 
+      objectReference: {fileID: 2158480486112053064, guid: 2fdf9bbf0274dda4b8de7faff03c2fc6, type: 3}
+    - target: {fileID: 1892312554517749875, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: menuManager
+      value: 
+      objectReference: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+    - target: {fileID: 1892312554517749875, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: stageInteractManager
+      value: 
+      objectReference: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
+    - target: {fileID: 1892312554517749875, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: objectButtonsInteractables
+      value: 
+      objectReference: {fileID: 9028762252356145940, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
     - target: {fileID: 2097744561957108436, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
       propertyPath: m_Name
       value: BootStrapData
@@ -175,6 +195,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: dialogManager
+      value: 
+      objectReference: {fileID: 7401257985490142586, guid: 8110ac57b0389ec4684cc025062795af, type: 3}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: travelMapManager
+      value: 
+      objectReference: {fileID: 8040828822348675765, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: stageInteractManager
+      value: 
+      objectReference: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: cinemachineMoveCamPrefab
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: mainCharacterCameraPrefab
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7745683313039656206, guid: 20957c37cb9e9c1488ad6030313f148c, type: 3}
+      propertyPath: objectButtonsInteractables
+      value: 
+      objectReference: {fileID: 9028762252356145940, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
