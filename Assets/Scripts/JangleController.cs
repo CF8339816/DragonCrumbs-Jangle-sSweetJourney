@@ -367,8 +367,6 @@ public class JangleController : MonoBehaviour
         }
     }
 
-
-
     private IInteractable currentInteractable;
     private float lastInteractTime = -1f;
 
@@ -431,60 +429,7 @@ public class JangleController : MonoBehaviour
             }
         }
     }
-
-
-
-
-
-
-}
-
-        if (interactPromptUI != null) interactPromptUI.SetActive(false); // hide prompt once dialogue opens
-        currentInteractable.Interact();
-    }
-
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Interactable"))
-        {
-          
-            currentInteractable = collision.GetComponent<IInteractable>()
-                ?? collision.GetComponentInParent<IInteractable>()
-                ?? collision.GetComponentInChildren<IInteractable>();
-
-            if (currentInteractable != null && interactPromptUI != null)
-            {
-                interactPromptUI.SetActive(true); //  popup when Jangle enters NPC range
-            }
-        }
-        if (collision.gameObject.CompareTag("PassiveInteractable"))
-        {
-            IInteractable passive = collision.GetComponent<IInteractable>()
-                ?? collision.GetComponentInParent<IInteractable>()
-                ?? collision.GetComponentInChildren<IInteractable>();
-            passive?.Interact();
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Interactable"))
-        {
-            IInteractable exiting = collision.GetComponent<IInteractable>()
-                ?? collision.GetComponentInParent<IInteractable>()
-                ?? collision.GetComponentInChildren<IInteractable>();
-
-            if (currentInteractable == exiting)
-            {
-                currentInteractable = null;
-                if (interactPromptUI != null)
-                {
-                    interactPromptUI.SetActive(false); // hides the popup when Jangle walks away
-                }
-            }
-        }
-    }
-
+       
 }
 
 #region mid code before refineent for blends
@@ -901,4 +846,3 @@ public class JangleController : MonoBehaviour
 
 //}
 #endregion
->>>>>>> FlightBlends-CF
