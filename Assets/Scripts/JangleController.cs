@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using static UnityEngine.UIElements.UxmlAttributeDescription;
+using System.Collections;
+
 
 
 #region coder & project
@@ -343,11 +345,70 @@ public class JangleController : MonoBehaviour
 
     public void BakingFwoosh(bool active)
     {
-        if (BakeFire != null)
+        Debug.Log($"BakingFwoosh called with: {active} | BakeFire is: {(BakeFire != null ? BakeFire.name : "NULL")}");
+       
+        if (BakeFire != null && flameOn)
         {
-            BakeFire.SetActive(active);
+            BakeFire.SetActive(true);
+            JangleAniControllerFireAnis.SetBool("IsFlame", true);
+            if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+            if (addAudio != null) addAudio.OnFireBreath();
+
+        }
+        else if (Fire != null)
+        {
+            BakeFire.SetActive(false);
+            JangleAniControllerFireAnis.SetBool("IsFlame", false);
+            if (addAudio != null) addAudio.StopFireBreath();
+        }
+
+
+        //if (BakeFire != null)
+        //{
+        //    BakeFire.SetActive(active);
+        //}
+    }
+
+    public void StartBaking(float duration, System.Action onBakeComplete) // Moved here to prevent non function from pie shutting off 
+    {
+        if (isBaking) return;
+        StartCoroutine(BakeTimerRoutine(duration, onBakeComplete));
+    }
+
+    private IEnumerator BakeTimerRoutine(float duration, System.Action onBakeComplete) // Moved here to prevent non function from pie shutting off 
+    {
+        {
+            isBaking = true;
+            flameOn = true;
+            JangleAniControllerFireAnis.SetBool("IsFlame", true);
+            if (BakeFire != null) BakeFire.SetActive(true);
+
+            if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+            if (addAudio != null)
+            {
+                addAudio.StopWalk();
+                addAudio.OnFireBreath();
+            }
+
+            yield return new WaitForSeconds(duration);
+
+            isBaking = false;
+            flameOn = false;
+            JangleAniControllerFireAnis.SetBool("IsFlame", false);
+            if (BakeFire != null) BakeFire.SetActive(false);
+
+            if (addAudio != null)
+            {
+                addAudio.StopFireBreath();
+                addAudio.OnSuccess();
+            }
+
+            onBakeComplete?.Invoke();
         }
     }
+
+
+
 
     //public void SetFireBreath(bool active)
     //{
