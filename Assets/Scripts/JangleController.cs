@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 
-
 #region coder & project
 /// <summary>
 <<<<<<< HEAD
@@ -17,14 +16,6 @@ using static UnityEngine.UIElements.UxmlAttributeDescription;
 /// </summary>
 #endregion
 
-=======
-/// GAME2065/4087/Game Development III(B)/Cameron,Jordan
-/// Dragon Crumbs: Jangle's SweetJourney GameJam3 Percy Hebb, Chris French, Kevin Card, Myranda Roy
-/// Coder current script: Chris French Second Year NSCC Game Programming
-/// Additions / annotations: Fixed floating jump bugs, established clear gravity transitions, integrated Blend Tree parameters.
-/// </summary>
-#endregion
->>>>>>> FlightBlends-CF
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class JangleController : MonoBehaviour
@@ -35,26 +26,14 @@ public class JangleController : MonoBehaviour
     [SerializeField] private float glideSpeed = -1.5f; // ----Gentle downward speed cap for glide---- CF
     [SerializeField] private GameObject interactPromptUI; //----setting up  interacxt popup----CF
 
-<<<<<<< HEAD
     [Header("References")]
-    [SerializeField] private GameObject jangleFlame; // ----set firebreath object----CF
-    [SerializeField] private GameObject interactPromptUI; //----setting up  interacxt popup----CF
-    private AddAudio addAudio;
-=======
+
     private AddAudio addAudio;
 
->>>>>>> FlightBlends-CF
     private PlayerControls inputActions;
     private Vector2 moveInput;
     private Rigidbody2D rb2d;
 
-<<<<<<< HEAD
-    private bool isGliding = false;
-    public bool flameOn = false;
-    private bool isFacingRight = false;
-    public bool isBaking = false;
-    void Awake()
-=======
     public Animator JangleAniControllerFireAnis;
     public GameObject Fire;
     public GameObject BakeFire;
@@ -63,8 +42,6 @@ public class JangleController : MonoBehaviour
     [SerializeField] private GameObject jangleFlame; // ----set firebreath object----CF
     [SerializeField] private GameObject jangleBake; // ----set fireBake object----CF
 
-
-
     public bool isGliding = false;
     public bool flameOn = false;
     public bool isBaking = false;
@@ -72,14 +49,14 @@ public class JangleController : MonoBehaviour
     public bool isGrounded = false;
 
     private void Awake()
->>>>>>> FlightBlends-CF
+
     {
         BootStrappin bootStrappin = FindFirstObjectByType<BootStrappin>();
         if (bootStrappin != null)
         {
             bootStrappin.FindManagers();
         }
-<<<<<<< HEAD
+
         //Changed cause the code below throws a couple of random errors depending on load orders ensures first load 
         //BootStrappin bootStrappin = FindFirstObjectByType<BootStrappin>();
         //bootStrappin.FindManagers();
@@ -88,14 +65,14 @@ public class JangleController : MonoBehaviour
         rb2d = GetComponent<Rigidbody2D>();
         if (interactPromptUI != null) interactPromptUI.SetActive(false);
         if (rb2d.gravityScale == 0)// ----maks sure rigid body handles gravity---- CF
-=======
+
 
         inputActions = new PlayerControls();
         rb2d = GetComponent<Rigidbody2D>();
         addAudio = FindFirstObjectByType<AddAudio>();
         if (interactPromptUI != null) interactPromptUI.SetActive(false);
         if (rb2d.gravityScale == 0) // ----makes sure rigid body handles gravity---- CF
->>>>>>> FlightBlends-CF
+
         {
             rb2d.gravityScale = 1.5f; // ----tweaking gravity value for feel of game play---- CF
         }
@@ -120,11 +97,11 @@ public class JangleController : MonoBehaviour
         inputActions.Player.JumpGlide.performed += OnJumpGlideInput; // ---- Spacebar Jump & Glide ---- CF
         inputActions.Player.JumpGlide.canceled += OnJumpGlideStopped;
 
-<<<<<<< HEAD
+
         inputActions.Player.FireBreath.performed += OnFireBreathInput;   // ----Ctrl either left or right  Fire Breath  changed from shift to avoid sticky keys if player spams breath---- CF
-=======
+
         inputActions.Player.FireBreath.performed += OnFireBreathInput; // ----Ctrl either left or right Fire Breath changed from shift to avoid sticky keys if player spams breath---- CF
->>>>>>> FlightBlends-CF
+
         inputActions.Player.FireBreath.canceled += OnFireBreathStopped;
 
         inputActions.Player.Interact.performed += OnInteract;
@@ -154,18 +131,12 @@ public class JangleController : MonoBehaviour
             TriggerCurrentInteractable();
         }
     }
-
-<<<<<<< HEAD
-    private void FixedUpdate()
-    {
-        if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking|| isBaking)
-=======
-
+    
 
     private void FixedUpdate()
     {
         if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking || isBaking)
->>>>>>> FlightBlends-CF
+
         {
             moveInput = Vector2.zero;
             rb2d.linearVelocity = new Vector2(0f, rb2d.linearVelocity.y);
@@ -179,21 +150,18 @@ public class JangleController : MonoBehaviour
 
     private void OnMoveInput(InputAction.CallbackContext context)
     {
-<<<<<<< HEAD
-=======
 
->>>>>>> FlightBlends-CF
         if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking)
         {
             moveInput = Vector2.zero;
             return;
         }
 
-<<<<<<< HEAD
+
         moveInput = context.ReadValue<Vector2>();
         if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
         if (addAudio != null) addAudio.OnWalkSound();
-=======
+
 
         moveInput = context.ReadValue<Vector2>();
         if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
@@ -214,15 +182,15 @@ public class JangleController : MonoBehaviour
         }
 
         JangleAniControllerFireAnis.SetBool("IsFlame", flameOn);
->>>>>>> FlightBlends-CF
+
     }
 
     private void OnMoveStopped(InputAction.CallbackContext context)
     {
         moveInput = Vector2.zero;
-<<<<<<< HEAD
+
         if (addAudio != null) addAudio.StopWalk();
-=======
+
 
         if (addAudio != null) addAudio.StopWalk();
 
@@ -231,22 +199,21 @@ public class JangleController : MonoBehaviour
         JangleAniControllerFireAnis.SetBool("IsIdle", isGrounded);
         JangleAniControllerFireAnis.SetBool("IsGrounded", isGrounded);
         JangleAniControllerFireAnis.SetBool("IsFlame", flameOn);
->>>>>>> FlightBlends-CF
+
     }
 
     private void OnJumpGlideInput(InputAction.CallbackContext context)
     {
-<<<<<<< HEAD
+
         if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking) return; //blocks jumping while reading dialogue
 
         rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, jumpSpeed);//---- applies upward force for jump when spacebar is pressed---- CF
         if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
         if (addAudio != null) addAudio.OnWingFlap();
-=======
+
         // ---- Each press triggers an upward wing flap (including mid-air) ---- CF
         if (DialogManager.dialogManager != null && DialogManager.dialogManager.talking) return; //blocks jumping while reading dialogue
 
->>>>>>> FlightBlends-CF
 
         isGrounded = false;
         isGliding = true; // ---- marks gliding state true as long as spacebar is held down ---- CF
@@ -271,11 +238,11 @@ public class JangleController : MonoBehaviour
         isGrounded = true;
         if (addAudio != null) addAudio.StopWingFlap();
 
-<<<<<<< HEAD
+
         isGliding = false;// ----  reverts to standard gravity force when space bar released ---- CF
         if (addAudio != null) addAudio.StopWingFlap();
 
-=======
+
         bool isMoving = Mathf.Abs(moveInput.x) > 0.01f;
 
         JangleAniControllerFireAnis.SetBool("iswalking", isMoving);
@@ -284,7 +251,7 @@ public class JangleController : MonoBehaviour
         JangleAniControllerFireAnis.SetBool("IsFlame", flameOn);
         JangleAniControllerFireAnis.SetBool("IsIdle", !isMoving);
         JangleAniControllerFireAnis.SetBool("IsGrounded", true);
->>>>>>> FlightBlends-CF
+
     }
 
     private void OnFireBreathInput(InputAction.CallbackContext context)
@@ -294,12 +261,8 @@ public class JangleController : MonoBehaviour
         ToggleFireBreath();
         if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
         if (addAudio != null) addAudio.OnFireBreath();
-
-<<<<<<< HEAD
-=======
-
->>>>>>> FlightBlends-CF
     }
+
 
     private void OnFireBreathStopped(InputAction.CallbackContext context)
     {
@@ -307,10 +270,7 @@ public class JangleController : MonoBehaviour
         JangleAniControllerFireAnis.SetBool("IsFlame", false);
         ToggleFireBreath();
         if (addAudio != null) addAudio.StopFireBreath();
-<<<<<<< HEAD
-=======
 
->>>>>>> FlightBlends-CF
     }
 
     private void MovePlayer()
@@ -357,12 +317,7 @@ public class JangleController : MonoBehaviour
             Debug.LogWarning("jangleFlame reference is missing in Inspector!");
         }
     }
-    public void SetFireBreath(bool active)
-    {
-        flameOn = active;
-        ToggleFireBreath();
-    }
-
+  
     private void FlipCharacter()
     {
         isFacingRight = !isFacingRight; // ---- checks facing ---- CF
@@ -370,8 +325,7 @@ public class JangleController : MonoBehaviour
         currentScale.x *= -1; // ---- flips sprite packet parent through neg x to turn it over / flip direction ---- CF
         transform.localScale = currentScale; // ---- sets new scale transform as current value ---- CF
     }
-<<<<<<< HEAD
-=======
+
     public void SetFireBreath(bool active)
     {
         flameOn = active;
@@ -413,7 +367,7 @@ public class JangleController : MonoBehaviour
         }
     }
 
->>>>>>> FlightBlends-CF
+
 
     private IInteractable currentInteractable;
     private float lastInteractTime = -1f;
@@ -426,17 +380,12 @@ public class JangleController : MonoBehaviour
         }
     }
 
-<<<<<<< HEAD
-    
-=======
 
->>>>>>> FlightBlends-CF
     private void TriggerCurrentInteractable()
     {
         if (Time.unscaledTime - lastInteractTime < 0.1f) return;
         lastInteractTime = Time.unscaledTime;
-<<<<<<< HEAD
-=======
+
 
         if (interactPromptUI != null) interactPromptUI.SetActive(false); // hide prompt once dialogue opens
         currentInteractable.Interact();
@@ -489,13 +438,12 @@ public class JangleController : MonoBehaviour
 
 
 }
->>>>>>> FlightBlends-CF
 
         if (interactPromptUI != null) interactPromptUI.SetActive(false); // hide prompt once dialogue opens
         currentInteractable.Interact();
     }
 
-<<<<<<< HEAD
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Interactable"))
@@ -538,7 +486,6 @@ public class JangleController : MonoBehaviour
     }
 
 }
-=======
 
 #region mid code before refineent for blends
 //using UnityEngine;
