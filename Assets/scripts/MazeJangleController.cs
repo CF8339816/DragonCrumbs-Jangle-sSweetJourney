@@ -21,6 +21,7 @@ public class MazeJangleController : MonoBehaviour
     }
     private void FlipCharacter()
     {
+        //fully reused from jangleController
         isFacingRight = !isFacingRight;//---- checks facing ----CF
         Vector3 currentScale = transform.localScale; // ----selects the parent's scale value asvariable to adjust----CF
         currentScale.x *= -1; // ---- flips sprite packet parrnt through neg x to turn it over / flip direction---- CF
@@ -47,4 +48,14 @@ public class MazeJangleController : MonoBehaviour
             FlipCharacter();
         }
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("MazeEnd"))
+        {
+            Debug.Log("finished maze");
+            //do stuff here
+        }
+    }
+
 }
