@@ -3,6 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
+<<<<<<< HEAD
   tags:
   - interactive
   - UIClickable
@@ -20,6 +21,9 @@ TagManager:
   - NextLevelDebug
   - Dangle
   - Sythe
+=======
+  tags: []
+>>>>>>> FlightBlends-CF
   layers:
   - Default
   - TransparentFX
@@ -38,7 +42,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - PlayerSprite
   - 
   - 
   - 
