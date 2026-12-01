@@ -24,7 +24,7 @@ EditorBuildSettings:
     path: Assets/Scenes/TravelMap.unity
     guid: 166488caf8e6e2b4c874f4cb86e12297
   - enabled: 1
-    path: Assets/Scenes/_BootStrap_.unity
+    path: Assets/Prefabs/Scenes/_BootStrap_.unity
     guid: 4d344e7799f790449a3a2ebd9656a840
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
