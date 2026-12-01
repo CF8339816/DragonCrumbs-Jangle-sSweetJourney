@@ -12,6 +12,7 @@ public class MazeJangleController : MonoBehaviour
     void Start()
     {
         if (rb == null) rb = GetComponent<Rigidbody2D>();
+        moveInput = Vector2.zero;
     }
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -28,7 +29,14 @@ public class MazeJangleController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        //movement logic
+        HandleMove();
+        
+    }
+
+    public void HandleMove()
+    {
+        
+        
         rb.MovePosition(rb.position + moveInput * moveSpeed * Time.deltaTime);
         if (moveInput.x > 0 && !isFacingRight) // ---- checks the direction of motion and ensures player sprite parent is facing the direction of motion----CF
         {
