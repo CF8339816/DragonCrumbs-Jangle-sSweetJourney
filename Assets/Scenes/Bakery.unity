@@ -597,7 +597,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: -5
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!1 &832575517
 GameObject:
@@ -1497,6 +1497,14 @@ PrefabInstance:
       propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1161676290}
+    - target: {fileID: 4834298175210113178, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834298175210113178, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -9.2
+      objectReference: {fileID: 0}
     - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
       propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
