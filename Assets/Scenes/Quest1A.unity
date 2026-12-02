@@ -3284,8 +3284,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickUp
   itemToAdd: apple
-  stageInteractManager: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 1186364038}
+  objectButtonsInteractables: {fileID: 1393135112}
 --- !u!4 &1278081616
 Transform:
   m_ObjectHideFlags: 0
@@ -3767,6 +3767,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8121228897308382744, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
   m_PrefabInstance: {fileID: 1393135110}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1393135112 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9028762252356145940, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
+  m_PrefabInstance: {fileID: 1393135110}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cee1c40b8d68ae94a8af53752cdf16e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectButtonsInteractables
 --- !u!1 &1537117278
 GameObject:
   m_ObjectHideFlags: 0

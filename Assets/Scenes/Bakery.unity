@@ -1386,42 +1386,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1845971730944560631, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 3455597346479546631, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
       propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1161676290}
-    - target: {fileID: 4834298175210113178, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -28
-      objectReference: {fileID: 0}
-    - target: {fileID: 4834298175210113178, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -9.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
       propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1161676290}
-    - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: PieForDangle
-      objectReference: {fileID: 0}
-    - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: StageInteractManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6109621188914259397, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
-      propertyPath: onObjectClicked.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 6617058074598706931, guid: 7779b6b47c7589240b9f4344a529e8d1, type: 3}
       propertyPath: m_Name
       value: bakeryRoom Proxy
