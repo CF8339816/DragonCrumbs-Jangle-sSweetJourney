@@ -40,7 +40,10 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     [Header("Settings")]
     public float checkRange = 100f;//longer range for grapple and pull
     public float switchRange = 4f; // shorter range for button and switch
-        
+
+    public GameObject BackToBakeryButton;
+    public bool HaveQueen = false;
+
     [Header("Collection Variables")]
     public int WheatCount = 0;
     public int AppleCount = 0;
@@ -70,13 +73,20 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+
+        if (BackToBakeryButton != null)
+        {
+            bool hasQueen = (ItemManager.instace != null && ItemManager.instace.HaveQueen);
+            BackToBakeryButton.SetActive(hasQueen);
+        }
+
+
         if (playerScript == null)
         {
             playerScript = FindFirstObjectByType<JangleController>();
         }
 
-    
+           TurnOnBacktoBakery();
 
         if (objectButtonsInteractables == null)
         {
@@ -117,9 +127,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     {
        
         UpdateCheckBoxes();
-
+       
 
     }
+
+   
 
     public void LoadCountsFromPersistent()
     {
@@ -129,7 +141,9 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             WheatCount = ItemManager.instace.GetItemCountDirect("wheat");
             FlourCount = ItemManager.instace.GetItemCountDirect("flour");
             HoneyCount = ItemManager.instace.GetItemCountDirect("honey");
-        }
+            //mazeJangleController.HaveQueen = ItemManager.instace.GetItemCountDirect("Queen");
+
+            }
     }
 
     public void SaveCountsToPersistent()
@@ -140,6 +154,8 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             ItemManager.instace.SetItemCountDirect("wheat", WheatCount);
             ItemManager.instace.SetItemCountDirect("flour", FlourCount);
             ItemManager.instace.SetItemCountDirect("honey", HoneyCount);
+            //ItemManager.instace.SetItemCountDirect("Queen", mazeJangleController.HaveQueen);
+
         }
     }
 
@@ -281,7 +297,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     {
         if (WheatCount >= 5)
         {
-            addAudio.OnMillFlour();
+            if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+            if (addAudio != null)
+            {
+                addAudio.OnMillFlour();
+            }
             WheatCount = 0;
             FlourCount = 1;
         
@@ -297,7 +317,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     {
         //addAudio.OnBeeHive();
         //HoneyCount = 1;
-        addAudio.OnSuccess();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.OnSuccess();
+        }
         Debug.Log("Adding honey count");
         HoneyCount = 1;
 
@@ -312,15 +336,25 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     }
     public void InteractSythe()
     {
-        addAudio.OnSuccess();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.OnSuccess();
+        }
         EnableWheatCollider();
     }
 
     public void InteractBasket()
     {
-        addAudio.OnSuccess();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.OnSuccess();
+        }
         EnableAppleCollider();
     }
+
+  
 
 
     public void InteractNextLevelDebug()
@@ -383,7 +417,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             Debug.Log("Interacted with " + gameObject.name);
             if (gameObject.name == "Wheat")
             {
-                addAudio.OnPickupSound();
+                if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+                if (addAudio != null)
+                {
+                    addAudio.OnPickupSound();
+                }
                 WheatCount++;
                 SaveCountsToPersistent();
             }
@@ -398,7 +436,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             Debug.Log("Interacted with " + gameObject.name);
             if (gameObject.name == "Apple")
             {
-                addAudio.OnPickupSound();
+                if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+                if (addAudio != null)
+                {
+                    addAudio.OnPickupSound();
+                }
                 AppleCount++;
                 SaveCountsToPersistent();
             }
@@ -469,7 +511,17 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     }
     public void interactDangle()
     {
-        addAudio.OnVoiceDangle();
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.OnVoiceDangle();
+        }
+        else
+        {
+            Debug.LogError("AddAudio could not be found in the scene!");
+        }
+
+        if (ItemManager.instace != null) ItemManager.instace.HaveQueen = false;
         if (FreshBakedPie == 1)
         {
             FreshBakedPie = 0;
@@ -478,6 +530,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             {
                 objectButtonsInteractables.DangleExit.SetActive(true);
             }
+            if (MenuManager.Instance != null) MenuManager.Instance.hasSeenDangleBegin = true;
             objectButtonsInteractables.SetBakeryState();
         }
     }
@@ -504,22 +557,61 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     {
         if (menuManager == null) menuManager = MenuManager.Instance;
         if (menuManager != null)
-        if (addAudio != null) addAudio.OnBeeHive();
+            if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.OnBeeHive();
+        }
         menuManager.onMaze();
+    }
+
+    public void TurnOnBacktoBakery()
+    {
+        if (ItemManager.instace != null && ItemManager.instace.HaveQueen)
+        {
+            if (BackToBakeryButton != null && !BackToBakeryButton.activeSelf)
+            {
+                BackToBakeryButton.SetActive(true);
+                Debug.Log("BackToBakeryButton turned ON!");
+            }
+        }
     }
 
     public void ReturnToKeeper()
     {
-             
-        if (menuManager == null) menuManager = MenuManager.Instance;
-        if (menuManager != null)
-            HoneyCount = 1;
-     
-        menuManager.onLevel3(); 
-        if (addAudio != null) addAudio.StopBeeHive();  
-        mazeJangleController.HaveQueen = true;
+        if (ItemManager.instace != null)
+        {
+            ItemManager.instace.HaveQueen = true;
+            Debug.Log($"Found queen is now: {ItemManager.instace.HaveQueen}");
+        }
+        else
+        {
+            Debug.LogError("ItemManager.instace is null! Could not save HaveQueen.");
+        }
 
         InteractBeeHive();
+
+        if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
+        if (addAudio != null)
+        {
+            addAudio.StopBeeHive();
+        }
+
+        if (menuManager == null) menuManager = MenuManager.Instance;
+        if (menuManager != null)
+        {
+            menuManager.onLevel3();
+        }
+        //    if (menuManager == null) menuManager = MenuManager.Instance;
+        //    if (menuManager != null)
+        //        HoneyCount = 1;
+
+        //    menuManager.onLevel3(); 
+        //    if (addAudio != null) addAudio.StopBeeHive();  
+        //    mazeJangleController.HaveQueen = true;
+
+        //    Debug.Log($"Found queen is now: {mazeJangleController.HaveQueen}");
+        //    InteractBeeHive();
     }
 
 

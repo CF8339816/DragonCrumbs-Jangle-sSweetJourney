@@ -18,6 +18,7 @@ public class ItemManager : MonoBehaviour
     public string cleanItem;
     public int newCount;
     public string item;
+    public bool HaveQueen = false;
 
     public enum Recpie
     {

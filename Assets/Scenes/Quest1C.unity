@@ -746,6 +746,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 907869417798730268}
     - target: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
+      propertyPath: BackToBakeryButton
+      value: 
+      objectReference: {fileID: 1316093083043188549}
+    - target: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
       propertyPath: objectButtonsInteractables
       value: 
       objectReference: {fileID: 1553431630}
@@ -1221,6 +1225,7 @@ MonoBehaviour:
   cleanItem: 
   newCount: 0
   item: 
+  HaveQueen: 0
   currentRecpie: 2
 --- !u!114 &1553431630 stripped
 MonoBehaviour:
@@ -1416,7 +1421,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1606126081433210883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1823,7 +1828,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316093083043188549}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &8577962632812699029
 Transform:
   m_ObjectHideFlags: 0
@@ -1833,7 +1838,7 @@ Transform:
   m_GameObject: {fileID: 1316093083043188549}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56, y: 10.3, z: 11}
+  m_LocalPosition: {x: 51.6, y: 4.5, z: 11}
   m_LocalScale: {x: 8.702592, y: 8.702592, z: 1.6357392}
   m_ConstrainProportionsScale: 1
   m_Children: []

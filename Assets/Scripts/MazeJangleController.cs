@@ -11,7 +11,7 @@ public class MazeJangleController : MonoBehaviour
     public StageInteractManager stageInteractManager;
     private AddAudio addAudio;
 
-   public bool HaveQueen = false;//----sets up a find queen bool for future  expansion----CF
+  // public bool HaveQueen = false;//----sets up a find queen bool for future  expansion----CF  moved to stage mamager-- CF
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -57,19 +57,35 @@ public class MazeJangleController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-   
-        if (collision.gameObject.CompareTag("MazeEnd")) //----added back to the 3rd quest area----CF
+
+        if (collision.gameObject.CompareTag("MazeEnd")) //----added back to the 3rd quest area  and turn off sound----CF
         {
             if (stageInteractManager == null) stageInteractManager = StageInteractManager.Instance;
-            if (stageInteractManager != null)
-            //    HaveQueen = true;//----sets have queen positive ----CF
-            //if (addAudio != null) addAudio.StopBeeHive(); //----stops audio from hive----CF
+            if (stageInteractManager == null) stageInteractManager = FindFirstObjectByType<StageInteractManager>();
 
-            stageInteractManager.ReturnToKeeper(); //----added back to the 3rd quest area----CF
+            if (stageInteractManager != null)
+            {
+                if (addAudio != null)
+                {
+                    addAudio.StopBeeHive(); //----stops audio from hive----CF
+                }
+                stageInteractManager.ReturnToKeeper();//----added back to the 3rd quest area----CF
+                Debug.Log("finished maze");
+            }
+            else
+            {
+                Debug.LogError("StageInteractManager was not found in the Maze scene!");
+            }
+
+
+
+           //    HaveQueen = true;//----sets have queen positive ----CF
+           //
+
+           // stageInteractManager.ReturnToKeeper(); 
            // stageInteractManager.HoneyCount = 1;
 
-        }    
-        Debug.Log("finished maze");
+         }
     }
 
 }

@@ -211,6 +211,7 @@ public class ObjectButtonsInteractables : MonoBehaviour
     }
     public void OnRecipeConfirm()
     {
+        if (MenuManager.Instance != null) MenuManager.Instance.hasSeenDangleBegin = true;
         if (menuManager == null) menuManager = FindFirstObjectByType<MenuManager>();
         if (menuManager != null) menuManager.hasActiveQuest = true;
         if (ReferenePanel != null) ReferenePanel.SetActive(false);
@@ -280,6 +281,7 @@ public class ObjectButtonsInteractables : MonoBehaviour
 
     public void OnApplePieStart()
     {
+        if (MenuManager.Instance != null) MenuManager.Instance.hasSeenDangleBegin = true;
         if (menuManager == null) menuManager = FindFirstObjectByType<MenuManager>();
         if (menuManager != null) menuManager.hasActiveQuest = true;
         ActiveQuest[0] = "ApplePie";
