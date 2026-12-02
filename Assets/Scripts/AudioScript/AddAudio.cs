@@ -287,7 +287,7 @@ public class AddAudio : MonoBehaviour
         if (sourceSFXandDialogue != null && BeeHive != null)
         {
             sourceSFXandDialogue.clip = BeeHive;
-            sourceSFXandDialogue.loop = false;
+            sourceSFXandDialogue.loop = true;
             sourceSFXandDialogue.Play();
         }
     }

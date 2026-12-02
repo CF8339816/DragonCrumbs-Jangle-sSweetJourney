@@ -33,10 +33,10 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     public LayerMask EnvironmentButtons;
     public LayerMask combinedMask;
     private CharacterController characterController;
-    public ToggleMaze toggleMaze;
+   // public ToggleMaze toggleMaze;
     public PickUpToggle pickUpToggle;
     private string currentTargetTag = "";
-
+    private MazeJangleController mazeJangleController;
     [Header("Settings")]
     public float checkRange = 100f;//longer range for grapple and pull
     public float switchRange = 4f; // shorter range for button and switch
@@ -439,55 +439,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
         pieVisabilityManager.ProxyOvenRawPie.SetActive(true);
         pieVisabilityManager.ProxyBakedPie.SetActive(false);
     }
-    //public void OnBakingTime()
-    //{
-    //    if (playerScript != null && playerScript.isBaking) return;
-    //    StartCoroutine(BakePieRoutine());
-    //}
-    //private IEnumerator BakePieRoutine()
-    //{
-    //    if (pieVisabilityManager != null)
-    //    {
-    //        pieVisabilityManager.RawApplePieProxy.SetActive(false);
-    //    }
-
-    //    if (playerScript != null)
-    //    {
-    //        playerScript.isBaking = true;// turns off movement
-    //        playerScript.SetFireBreath(true);
-    //        playerScript.flameOn = true;
-    //    }
-
-    //    if (addAudio != null)
-    //    {
-    //        addAudio.StopWalk(); // stops footsteps if Jangle was walking when clicking the oven
-    //        addAudio.OnFireBreath();
-    //    }
-    //    yield return new WaitForSeconds(5f);
-
-    //    if (playerScript != null)
-    //    {
-    //        playerScript.isBaking = false; // turns on movement
-    //        playerScript.flameOn = false;
-    //        playerScript.SetFireBreath(false);
-
-    //    }
-
-    //    if (addAudio != null)
-    //    {
-
-    //        addAudio.StopFireBreath();
-    //        addAudio.OnSuccess();
-    //    }
-
-    //    if (pieVisabilityManager != null)
-    //    {
-    //        pieVisabilityManager.ProxyOvenRawPie.SetActive(false);
-    //        pieVisabilityManager.ProxyBakedPie.SetActive(true);
-    //    }
-    //    //addAudio.OnSuccess();
-    //}
-
+  
     public void OnBakingTime()
     {
         if (pieVisabilityManager != null)
@@ -530,15 +482,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
         }
     }
 
-    public void SlapTheHive()
-    {
-        if (toggleMaze != null)
-        {
-            toggleMaze.Interact();
-        }
-       
-
-    }
+   
     public void BACK2theBakery()
     {
         AppleCount = 5;
@@ -555,6 +499,28 @@ public class StageInteractManager : MonoBehaviour, IInteractable
        
        
     }
+
+    public void BeeSearch()
+    {
+        if (menuManager == null) menuManager = MenuManager.Instance;
+        if (menuManager != null)
+        if (addAudio != null) addAudio.OnBeeHive();
+        menuManager.onMaze();
+    }
+
+    public void ReturnToKeeper()
+    {
+        
+        if (addAudio != null) addAudio.StopBeeHive();
+        if (menuManager == null) menuManager = MenuManager.Instance;
+        if (menuManager != null)
+            HoneyCount = 1;
+        mazeJangleController.HaveQueen = true;
+        menuManager.onLevel3();
+    }
+
+
+
     public void farm2fix()
     {
         menuManager.onLevel2();

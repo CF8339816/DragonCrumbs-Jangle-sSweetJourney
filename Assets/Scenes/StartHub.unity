@@ -262,6 +262,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &638477173 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2158480486112053064, guid: 2fdf9bbf0274dda4b8de7faff03c2fc6, type: 3}
+  m_PrefabInstance: {fileID: 1019377423}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &756609442 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8014349105745903500, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
@@ -283,6 +288,17 @@ MonoBehaviour:
   objectButtonsInteractables: {fileID: 0}
   enableMaze: 0
   maze: {fileID: 0}
+--- !u!114 &756609447 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9028762252356145940, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
+  m_PrefabInstance: {fileID: 1829251708}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756609442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cee1c40b8d68ae94a8af53752cdf16e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectButtonsInteractables
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,9 +418,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: Jangle
+      value: 
+      objectReference: {fileID: 638477173}
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: menuManager
+      value: 
+      objectReference: {fileID: 1119683250}
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: Instructions
       value: 
       objectReference: {fileID: 310848112}
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: objectButtonsInteractables
+      value: 
+      objectReference: {fileID: 756609447}
     - target: {fileID: 1887375814404526371, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_Name
       value: _ServiceHub
@@ -413,6 +441,10 @@ PrefabInstance:
       propertyPath: firstPersonCam
       value: 
       objectReference: {fileID: 907869416636300742}
+    - target: {fileID: 4250130618739359792, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: objectButtonsInteractables
+      value: 
+      objectReference: {fileID: 756609447}
     - target: {fileID: 4490674260053581682, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: musicSource
       value: 

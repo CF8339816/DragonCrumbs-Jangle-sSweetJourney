@@ -33,6 +33,7 @@ public class MenuManager : MonoBehaviour
     private const int QUEST1C_INDEX = 3;
     private const int BAKERY_INDEX = 4;
     private const int TRAVELMAP_INDEX = 5;
+    private const int MAZE_INDEX = 6;
 
     public int STARTHUB;
     public int QUEST1A;
@@ -40,6 +41,9 @@ public class MenuManager : MonoBehaviour
     public int QUEST1C;
     public int BAKERYX;
     public int TRAVELMAP;
+    public int MAZE;
+
+
 
     public bool hasActiveQuest = false;
     public bool hasSeenDangleBegin = false;
@@ -78,7 +82,7 @@ public class MenuManager : MonoBehaviour
         QUEST1C = QUEST1C_INDEX;
         BAKERYX = BAKERY_INDEX;
         TRAVELMAP = TRAVELMAP_INDEX;
-
+        MAZE = MAZE_INDEX; 
     }
 
     public void OnEnable()
@@ -101,7 +105,7 @@ public class MenuManager : MonoBehaviour
 
     public void LoadLevelByIndex(int index)
     {
-        if (index >= 0 && index <= 5)
+        if (index >= 0 && index <= 6)
         {
             SceneManager.LoadScene(index);
 
@@ -197,6 +201,22 @@ public class MenuManager : MonoBehaviour
         //objectButtonsInteractables.SetQuestState();
         //Debug.Log("QuestState set");
     }
+
+    public void onMaze()
+    {
+        pendingQuestState = true;
+        pendingBakeryState = false;
+        if (Jangle != null)
+        {
+            Jangle.SetActive(true);
+        }
+        LoadLevelByIndex(MAZE_INDEX);
+
+    }
+
+
+
+
 
     public void onBakery()
     {

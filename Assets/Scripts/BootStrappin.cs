@@ -64,11 +64,11 @@ public class BootStrappin : MonoBehaviour
     private const int QUEST1B_INDEX = 2;
     private const int QUEST1C_INDEX = 3;
     private const int BAKERY_INDEX = 4;
-
     private const int TRAVELMAP_INDEX = 5;
+    private const int MAZE_INDEX = 6;
 
-   // public Camera ActiveMainCamera { get; private set; }
-  //  public CinemachineCamera ActiveMoveCam { get; private set; }
+    // public Camera ActiveMainCamera { get; private set; }
+    //  public CinemachineCamera ActiveMoveCam { get; private set; }
     public static BootStrappin Instance { get; private set; } = null;
     void Awake()
     {

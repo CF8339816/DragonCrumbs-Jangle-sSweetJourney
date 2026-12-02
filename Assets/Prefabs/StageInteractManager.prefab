@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f81b24ecf96fb148bdf6db189886202, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageInteractManager
-  firstPersonCam: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  firstPersonCam: {fileID: 7166918358997883249, guid: 482cc5e03c488fb41bd4a4c25115023b, type: 3}
+  objectButtonsInteractables: {fileID: 9028762252356145940, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
   objGOInteractionManager: {fileID: 2784474505139376469, guid: f9389a794ba45584d824083d1488aa29, type: 3}
   menuManager: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
   pieVisabilityManager: {fileID: 0}
@@ -61,6 +61,7 @@ MonoBehaviour:
   combinedMask:
     serializedVersion: 2
     m_Bits: 0
+  pickUpToggle: {fileID: 0}
   checkRange: 100
   switchRange: 4
   WheatCount: 0
