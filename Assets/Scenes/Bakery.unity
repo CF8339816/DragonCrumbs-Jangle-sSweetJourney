@@ -1256,8 +1256,7 @@ PrefabInstance:
       propertyPath: stageInteractManager
       value: 
       objectReference: {fileID: 1161676290}
-    m_RemovedComponents:
-    - {fileID: 7985218863079647474, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
