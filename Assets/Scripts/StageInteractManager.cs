@@ -35,7 +35,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     private CharacterController characterController;
    // public ToggleMaze toggleMaze;
     public PickUpToggle pickUpToggle;
-    private string currentTargetTag = "";
+    //private string currentTargetTag = "";
     private MazeJangleController mazeJangleController;
     [Header("Settings")]
     public float checkRange = 100f;//longer range for grapple and pull
@@ -510,14 +510,18 @@ public class StageInteractManager : MonoBehaviour, IInteractable
 
     public void ReturnToKeeper()
     {
-        
-        if (addAudio != null) addAudio.StopBeeHive();
+             
         if (menuManager == null) menuManager = MenuManager.Instance;
         if (menuManager != null)
             HoneyCount = 1;
+     
+        menuManager.onLevel3(); 
+        if (addAudio != null) addAudio.StopBeeHive();  
         mazeJangleController.HaveQueen = true;
-        menuManager.onLevel3();
+
+        InteractBeeHive();
     }
+
 
 
 

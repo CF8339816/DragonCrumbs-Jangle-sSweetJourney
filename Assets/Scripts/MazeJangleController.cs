@@ -57,18 +57,19 @@ public class MazeJangleController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("finished maze");
+   
         if (collision.gameObject.CompareTag("MazeEnd")) //----added back to the 3rd quest area----CF
         {
             if (stageInteractManager == null) stageInteractManager = StageInteractManager.Instance;
             if (stageInteractManager != null)
-                HaveQueen = true;//----sets have queen positive ----CF
-            if (addAudio != null) addAudio.StopBeeHive(); //----stops audio from hive----CF
+            //    HaveQueen = true;//----sets have queen positive ----CF
+            //if (addAudio != null) addAudio.StopBeeHive(); //----stops audio from hive----CF
 
             stageInteractManager.ReturnToKeeper(); //----added back to the 3rd quest area----CF
-            stageInteractManager.HoneyCount = 1;
+           // stageInteractManager.HoneyCount = 1;
 
-        }
+        }    
+        Debug.Log("finished maze");
     }
 
 }
