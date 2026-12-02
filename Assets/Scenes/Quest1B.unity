@@ -2134,12 +2134,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkOrRead
   dialogManager: {fileID: 4326617902003001584}
   Dialog:
-  - 'Hi I''m Wheaty Willy. you say yowant to bake your Grandpappy a pid but dont
-    have any flour?  sorry i''m all out  also... But.... [Press[E] to continue]'
-  - 'hey, if you grab my syche there next to me  you can go get me some wheat then
-    I''ll let you use my mill to make some flour with it  [Press[E] to continue]'
-  - 'You also need Honey you say? Well Beeatrice Hyves lives just up the road.. She
-    keeps Bees , I''m sure she''d help a polite dragon like you.  [Press[E] to continue]'
+  - 'Hi I''m Wheaty Willy. you say ya want to bake your Grandpappy a pie but dont
+    have any flour?  sorry i''m all out  also... But...if you grab my syche there
+    next to me  you can go get me some wheat...  [Press[E] to continue]'
+  - ' then I''ll let you use my mill to make some flour with it. You also need Honey
+    you say? Well Beeatrice Hyves lives just up the road.. She keeps Bees , I''m
+    sure she''d help a polite dragon like you.  [Press[E] to continue]'
 --- !u!212 &318021322
 SpriteRenderer:
   serializedVersion: 2

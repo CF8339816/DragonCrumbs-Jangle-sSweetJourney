@@ -339,10 +339,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkOrRead
   dialogManager: {fileID: 533924501}
   Dialog:
-  - 'hey I can''t find this hives queen, if you could find her for me I;ll give you
-    some honey  [Press[E] to continue] '
-  - 'Hey thanks the bees should calm down now....  [Press[E] to continue] '
-  - 'here is some fresh honey  i hope the pie turns out good!!  [Press[E] to continue] '
+  - 'hey I can''t find this hives queen, if you could find her for me I''ll give
+    you some honey as soon as the bees settle down a bit.  [Press[E] to continue] '
+  - 'How can you find her? Use dragon magic and shrink down and take a look...  just
+    click on the hive to begin the search.  [Press[E] to continue] '
 --- !u!212 &318021322
 SpriteRenderer:
   serializedVersion: 2

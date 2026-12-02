@@ -735,12 +735,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkOrRead
   dialogManager: {fileID: 6538576720525909397}
   Dialog:
-  - ' Hi I''m Apple Addams. You say you need a few apples to bake your Grandpa a
-    pie?  Well you can have some from my trees.  [Press[E] to continue]'
-  - 'Just grab this basket the fly on up . Come back and let me know how you did! 
-    [Press[E] to continue]'
-  - 'You got your apples? Great!! Now you need Flour? Sure Wheatie Willy is just
-    down the road good luck!  [Press[E] to continue]'
+  - ' Hi I''m Appleton. You say you need a few apples to bake your Grandpa a pie? 
+    Well you can have some from my trees.  [Press[E] to continue]'
+  - 'Just grab this basket the fly on up .  You need flour too? Sure Wheatie Willy
+    is just down the road good luck! [Press[E] to continue]'
 --- !u!212 &318021322
 SpriteRenderer:
   serializedVersion: 2
@@ -3741,6 +3739,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6807785652315858326, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
       propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6830598022554756115, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8014349105745903500, guid: 05bd244785fe2304fa5ee7a42f699137, type: 3}
