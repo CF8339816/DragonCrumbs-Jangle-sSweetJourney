@@ -40,10 +40,10 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     [Header("Settings")]
     public float checkRange = 100f;//longer range for grapple and pull
     public float switchRange = 4f; // shorter range for button and switch
-
+    public GameObject SetprepTooltip;
     public GameObject BackToBakeryButton;
     public bool HaveQueen = false;
-
+    public bool haAllIngredients= false;
     [Header("Collection Variables")]
     public int WheatCount = 0;
     public int AppleCount = 0;
@@ -73,6 +73,11 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (SetprepTooltip != null)
+        {
+            SetprepTooltip.SetActive(false);
+        }
+
 
         if (BackToBakeryButton != null)
         {
@@ -119,16 +124,17 @@ public class StageInteractManager : MonoBehaviour, IInteractable
                     objectButtonsInteractables.SetBakeryState();
             }
         }
-
+        CheckIngredients();
+        setToolTipt();
         DisableWheatCollider();
     }
 
     void Update()
     {
-       
-        UpdateCheckBoxes();
-       
 
+        UpdateCheckBoxes();
+        CheckIngredients();
+        setToolTipt();
     }
 
    
@@ -534,8 +540,20 @@ public class StageInteractManager : MonoBehaviour, IInteractable
             objectButtonsInteractables.SetBakeryState();
         }
     }
+    public void CheckIngredients()
+    {
+        haAllIngredients = (AppleCount >= 5 && FlourCount >= 1 && HoneyCount >= 1);
+    }
 
-   
+    public void setToolTipt()
+    {
+        if (SetprepTooltip == null) return;
+
+        bool hasQuest = (menuManager != null && menuManager.hasActiveQuest) ||
+                        (MenuManager.Instance != null && MenuManager.Instance.hasActiveQuest);
+
+        SetprepTooltip.SetActive(hasQuest && haAllIngredients);
+    }
     public void BACK2theBakery()
     {
         AppleCount = 5;

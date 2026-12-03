@@ -284,8 +284,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickUp
   itemToAdd: apple
-  stageInteractManager: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 1186364038}
+  objectButtonsInteractables: {fileID: 1393135112}
 --- !u!4 &15105727
 Transform:
   m_ObjectHideFlags: 0
@@ -743,6 +743,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: menuManager
+      value: 
+      objectReference: {fileID: 222228949}
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: stageInteractManager
+      value: 
+      objectReference: {fileID: 1186364038}
+    - target: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+      propertyPath: objectButtonsInteractables
+      value: 
+      objectReference: {fileID: 1393135112}
     - target: {fileID: 1887375814404526371, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_Name
       value: _ServiceHub
@@ -765,15 +777,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5807701866550425621, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5807701866550425621, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5807701866550425621, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5807701866550425621, guid: f9389a794ba45584d824083d1488aa29, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -792,6 +804,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+--- !u!114 &222228949 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1240197563878807089, guid: f9389a794ba45584d824083d1488aa29, type: 3}
+  m_PrefabInstance: {fileID: 222228948}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1370c68bce237724d8f1971b18ea7089, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuManager
 --- !u!1 &318021318
 GameObject:
   m_ObjectHideFlags: 0
@@ -3294,8 +3317,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickUp
   itemToAdd: apple
-  stageInteractManager: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 1186364038}
+  objectButtonsInteractables: {fileID: 1393135112}
 --- !u!4 &830763157
 Transform:
   m_ObjectHideFlags: 0
@@ -3872,8 +3895,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickUp
   itemToAdd: apple
-  stageInteractManager: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 1186364038}
+  objectButtonsInteractables: {fileID: 1393135112}
 --- !u!4 &1039637862
 Transform:
   m_ObjectHideFlags: 0
@@ -9661,15 +9684,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickUp
   itemToAdd: apple
-  stageInteractManager: {fileID: 0}
-  objectButtonsInteractables: {fileID: 0}
+  stageInteractManager: {fileID: 1186364038}
+  objectButtonsInteractables: {fileID: 1393135112}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 419957417}
-  - {fileID: 1537117279}
   - {fileID: 877845677}
+  - {fileID: 1537117279}
   - {fileID: 1063660733}
   - {fileID: 705442808}
   - {fileID: 499563442}
@@ -9694,7 +9717,7 @@ SceneRoots:
   - {fileID: 1285518900}
   - {fileID: 1850530246}
   - {fileID: 1790671002}
-  - {fileID: 1955712922}
   - {fileID: 222228948}
+  - {fileID: 1955712922}
   - {fileID: 3627528230924298105}
   - {fileID: 1723792515}

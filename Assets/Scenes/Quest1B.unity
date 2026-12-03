@@ -2248,11 +2248,9 @@ MonoBehaviour:
   dialogManager: {fileID: 4326617902003001584}
   Dialog:
   - 'Hi there you say ya want to bake  a pie but dont have any flour?  sorry i''m
-    all out  But...if you grab my sythe there next to me  you can go get me some
-    wheat...  [Press[E] to continue]'
-  - ' then you can use my mill to make  flour. You also need Honey you say? l Beeatrice
-    Hyves the bee keeper lives just up the road.. I''m sure she''d help.  [Press[E]
-    to continue]'
+    all out,  grab my sythe and  go get me some wheat...  [Press[E] to continue]'
+  - ' then you can use my mill to make  flour. You also need Honey you say? Beeatrice
+    the bee keeper lives just up the road.  [Press[E] to continue]'
 --- !u!212 &318021322
 SpriteRenderer:
   serializedVersion: 2
