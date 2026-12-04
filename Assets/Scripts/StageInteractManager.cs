@@ -93,36 +93,59 @@ public class StageInteractManager : MonoBehaviour, IInteractable
 
            TurnOnBacktoBakery();
 
-        if (objectButtonsInteractables == null)
-        {
-            objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
-        }
-        if (objGOInteractionManager == null)
-        {
-            objGOInteractionManager = FindFirstObjectByType<ObjGOInteractionManager>();
-        }
-        if (pieVisabilityManager == null)
-        {
-            pieVisabilityManager = FindFirstObjectByType<PieVisabilityManager>();
-        }
-        if (menuManager == null)
-        {
-            menuManager = FindFirstObjectByType<MenuManager>();
-        }
+        objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
+        objGOInteractionManager = FindFirstObjectByType<ObjGOInteractionManager>();
+        pieVisabilityManager = FindFirstObjectByType<PieVisabilityManager>();
+        menuManager = MenuManager.Instance != null ? MenuManager.Instance : FindFirstObjectByType<MenuManager>();
 
+        LoadCountsFromPersistent();
+
+        /// Null Checks caused  issues on level 1 load  trying thr removal method of fix
+        //if (objectButtonsInteractables == null)
+        //{
+        //    objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
+        //}
+        //if (objGOInteractionManager == null)
+        //{
+        //    objGOInteractionManager = FindFirstObjectByType<ObjGOInteractionManager>();
+        //}
+        //if (pieVisabilityManager == null)
+        //{
+        //    pieVisabilityManager = FindFirstObjectByType<PieVisabilityManager>();
+        //}
+        //if (menuManager == null)
+        //{
+        //    menuManager = FindFirstObjectByType<MenuManager>();
+        //}
+        ///
         if (objectButtonsInteractables != null)
         {
-            if (SceneManager.GetActiveScene().buildIndex >= 1 && SceneManager.GetActiveScene().buildIndex <= 3)
+            int buildIndex = SceneManager.GetActiveScene().buildIndex; //---- Grabs  the scene manager for the scene not a cached proxy----cf
+            if (buildIndex >= 1 && buildIndex <= 3)//---- defines tthe quest levels as trhe ones it pulls the scene manager from----cf 
             {
                 objectButtonsInteractables.SetQuestState();
             }
-            else if (SceneManager.GetActiveScene().buildIndex == 4)
+            else if (buildIndex == 4)//----defines bakeryt specific call since it has multipole states---CF
             {
                 if (MenuManager.Instance != null && MenuManager.Instance.hasActiveQuest)
                     objectButtonsInteractables.SetQuestState();
                 else
                     objectButtonsInteractables.SetBakeryState();
             }
+             objectButtonsInteractables.RefreshAllIngredientTexts();
+            UpdateCheckBoxes();
+
+            //if (SceneManager.GetActiveScene().buildIndex >= 1 && SceneManager.GetActiveScene().buildIndex <= 3)
+            //{
+            //    objectButtonsInteractables.SetQuestState();
+            //}
+            //else if (SceneManager.GetActiveScene().buildIndex == 4)
+            //{
+            //    if (MenuManager.Instance != null && MenuManager.Instance.hasActiveQuest)
+            //        objectButtonsInteractables.SetQuestState();
+            //    else
+            //        objectButtonsInteractables.SetBakeryState();
+            //}
         }
         CheckIngredients();
         setToolTipt();
@@ -168,7 +191,12 @@ public class StageInteractManager : MonoBehaviour, IInteractable
     public void AddCollectedItem(string itemName)
     {
         if (string.IsNullOrEmpty(itemName)) return;
-        if (objectButtonsInteractables == null) objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
+        // if (objectButtonsInteractables == null) objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
+       
+        if (objectButtonsInteractables == null || !objectButtonsInteractables.gameObject.scene.isLoaded)// ensure we always grab the current active scene's hud not a cached proxy----cf
+        {
+            objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
+        }
 
         switch (itemName.Trim().ToLower())
         {
@@ -194,6 +222,12 @@ public class StageInteractManager : MonoBehaviour, IInteractable
         }
 
         SaveCountsToPersistent();
+
+        if (objectButtonsInteractables != null)//--- updates the check boxes in combination with the counts so there are no mismatches---cf
+        {
+            UpdateCheckBoxes();
+        }
+
         if (addAudio != null) addAudio.OnPickupSound();
     }
 
@@ -440,7 +474,7 @@ public class StageInteractManager : MonoBehaviour, IInteractable
         else if (gameObject.CompareTag("Apple"))
         {
             Debug.Log("Interacted with " + gameObject.name);
-            if (gameObject.name == "Apple")
+            if (gameObject.name == "apple")
             {
                 if (addAudio == null) addAudio = FindFirstObjectByType<AddAudio>();
                 if (addAudio != null)

@@ -5878,7 +5878,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' Wheat(to mill Flour)0/5'
+  m_text: Sub ingredient Wheat(to mill Flour)0/5
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8d383552e4751ff43a45ecb47c213c45, type: 2}
   m_sharedMaterial: {fileID: 6624817205027684828, guid: 8d383552e4751ff43a45ecb47c213c45, type: 2}

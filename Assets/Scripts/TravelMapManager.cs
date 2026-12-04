@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 public class TravelMapManager : MonoBehaviour
 {
     public static TravelMapManager Instance { get; private set; }
-    public float StageLoadDelay = 5f;
+    public float StageLoadDelay = 9f;
     //public TextMeshProUGUI exitCountdownText;
     private float Countdown;
     private bool isLoading = false;

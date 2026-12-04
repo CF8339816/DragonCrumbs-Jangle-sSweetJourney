@@ -170,7 +170,12 @@ public class ItemManager : MonoBehaviour
     }  
     public void SyncWithStageAndUI(string cleanItem, int newCount)//---- added to bridge to  Stageinteractmanager and PlayerHUD text strings----CF
     {
-        StageInteractManager stageInteractManager = FindFirstObjectByType<StageInteractManager>();
+        //StageInteractManager stageInteractManager = FindFirstObjectByType<StageInteractManager>();
+        StageInteractManager stageInteractManager = StageInteractManager.Instance != null /// ----Ensures sync to correct on scene stage interaction amnager  not a cached proxy. ----CF
+         ? StageInteractManager.Instance///
+         : FindFirstObjectByType<StageInteractManager>();///
+
+
         ObjectButtonsInteractables objectButtonsInteractables = FindFirstObjectByType<ObjectButtonsInteractables>();
 
         if (stageInteractManager != null)
@@ -194,6 +199,7 @@ public class ItemManager : MonoBehaviour
                     if (objectButtonsInteractables != null) objectButtonsInteractables.SetHoney_TXT();
                     break;
             }
+            stageInteractManager.UpdateCheckBoxes();//----ensures any need to update from this scrript attached objecta are properlyt passed along for update.----CF
         }
     }
 
