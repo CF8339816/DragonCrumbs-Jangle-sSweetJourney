@@ -79,6 +79,7 @@ MonoBehaviour:
   QUEST1C: 0
   BAKERYX: 0
   TRAVELMAP: 0
+  MAZE: 0
   hasActiveQuest: 1
   hasSeenDangleBegin: 0
   ReturnIndex: 4
@@ -218,6 +219,7 @@ MonoBehaviour:
   cleanItem: 
   newCount: 0
   item: 
+  HaveQueen: 0
   currentRecpie: 0
 --- !u!114 &2784474505139376469
 MonoBehaviour:
@@ -265,7 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc5ca2d4769a3534ebbf2fc153184e75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TravelMapManager
-  StageLoadDelay: 5
+  StageLoadDelay: 9
   travelMapSceneName: TravelMap
 --- !u!114 &4718737252547145894
 MonoBehaviour:

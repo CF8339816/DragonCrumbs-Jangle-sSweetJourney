@@ -7351,10 +7351,6 @@ PrefabInstance:
       value: StageInteractManager
       objectReference: {fileID: 0}
     - target: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
-      propertyPath: playerScript
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6779613637237911946, guid: 92b0a111cd4f5f94bb55dd829489d262, type: 3}
       propertyPath: firstPersonCam
       value: 
       objectReference: {fileID: 907869417798730268}
