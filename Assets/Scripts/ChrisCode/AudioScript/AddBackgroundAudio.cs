@@ -54,8 +54,11 @@ public class AddBackgroundAudio : MonoBehaviour
         SetupMusicSlider();
         PlayAlwaysOnTrack();
     }
+    private void Update()
+    {
+        ApplyCurrentMusicVolume();
+    }
 
-    
     public void SetupMusicSlider()// connects a second UI slider named "MusicVolume" (1 to 100 increments)
     {
         if (VolumeBG == null)
@@ -92,7 +95,18 @@ public class AddBackgroundAudio : MonoBehaviour
             musicSource.volume = currentMusicVolume;
         }
     }
-
+    private void ApplyCurrentMusicVolume()
+    {
+        if (VolumeBG != null && musicSource != null)
+        {
+            currentMusicVolume = Mathf.Clamp01(VolumeBG.value / 100f);
+            musicSource.volume = currentMusicVolume;
+        }
+        else if (musicSource != null)
+        {
+            musicSource.volume = currentMusicVolume;
+        }
+    }
     public void PlayAlwaysOnTrack()
     {
         if (musicSource != null && backgroundTrackBakery != null && backgroundTrackDefault != null)

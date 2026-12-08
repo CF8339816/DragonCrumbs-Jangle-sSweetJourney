@@ -94,6 +94,11 @@ public class AddAudio : MonoBehaviour
         StartupAudio();
 
     }
+
+    private void Update()
+    {
+        ApplyCurrentVolume();
+    }
     public void StartupAudio()//slider name VolumeSFX
     {
         if (volumeSlider == null)
