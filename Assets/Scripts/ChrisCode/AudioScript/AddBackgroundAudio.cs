@@ -59,11 +59,11 @@ public class AddBackgroundAudio : MonoBehaviour
         ApplyCurrentMusicVolume();
     }
 
-    public void SetupMusicSlider()// connects a second UI slider named "MusicVolume" (1 to 100 increments)
+    public void SetupMusicSlider()// connects a second UI slider named "VolumeBG" (1 to 100 increments)
     {
         if (VolumeBG == null)
         {
-            GameObject sliderObj = GameObject.Find("MusicVolume");
+            GameObject sliderObj = GameObject.Find("VolumeBG");
             if (sliderObj != null)
             {
                 VolumeBG = sliderObj.GetComponent<Slider>();
